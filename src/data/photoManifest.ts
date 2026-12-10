@@ -71,6 +71,16 @@ export const photoManifest: Record<string, PhotoMeta> = {
       1440
     ]
   },
+  "/photos/blog-umhirda-vetur.jpg": {
+    "h": 675,
+    "w": 1200,
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
   "/photos/break-room-wide.jpg": {
     "h": 412,
     "w": 900,

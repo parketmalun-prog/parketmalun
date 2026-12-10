@@ -5,9 +5,11 @@ import { sandOrReplacePost } from './posts/sandOrReplace'
 import { herringbonePatternsPost } from './posts/herringbonePatterns'
 import { oilOrLacquerPost } from './posts/oilOrLacquer'
 import { subfloorPost } from './posts/subfloor'
+import { winterCarePost } from './posts/winterCare'
 
 /** Articles published with the website. Edit here and deploy, independently of browser storage. */
 export const publishedPosts: Post[] = [
+  winterCarePost,
   subfloorPost,
   oilOrLacquerPost,
   herringbonePatternsPost,
@@ -117,7 +119,7 @@ Ef stofan liggur milli allra herbergja getur verkið haft meiri áhrif á dagleg
 
 Biddu verktakann um að staðfesta hvaða stillingar á gólfhita og innilofti henta þínu gólfi fyrir verkið, meðan á því stendur og eftir það. Viðmiðin ráðast af gólfefninu, hitakerfinu og þeirri yfirborðsmeðferð sem verður notuð.
 
-Þegar gólfið er tilbúið til notkunar hjálpa mottur við inngang og hlífar undir húsgögnum til við að draga úr sliti. Fjarlægðu sand og óhreinindi reglulega. Notaðu hreinsiefni sem hentar yfirborðinu og lítið vatn. Fáðu leiðbeiningar um þrif og viðhald sem eiga við um þá yfirborðsmeðferð sem var notuð á þínu gólfi. Staðfestu einnig hvenær má byrja að þrífa með raka.
+Þegar gólfið er tilbúið til notkunar hjálpa mottur við inngang og hlífar undir húsgögnum til við að draga úr sliti. Fjarlægðu sand og óhreinindi reglulega. Notaðu hreinsiefni sem hentar yfirborðinu og lítið vatn. Fáðu leiðbeiningar um þrif og viðhald sem eiga við um þá yfirborðsmeðferð sem var notuð á þínu gólfi. Staðfestu einnig hvenær má byrja að þrífa með raka. Lestu líka um [umhirðu parkets á veturna](/frettir/umhirda-parkets-a-veturna).
 
 ## Algengar spurningar um parketslípun
 

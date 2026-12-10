@@ -82,7 +82,7 @@ Ekki ofan á lakkið. Fyrst þarf að slípa það alveg af svo olían komist in
 
 ### Hversu oft þarf að olíubera parket?
 
-Það fer eftir álaginu og efninu. Þegar gólfið verður þurrt og líflaust þar sem mest er gengið er kominn tími til að skoða það. Fylgdu viðhaldsleiðbeiningum framleiðandans.
+Það fer eftir álaginu og efninu. Þegar gólfið verður þurrt og líflaust þar sem mest er gengið er kominn tími til að skoða það. Fylgdu viðhaldsleiðbeiningum framleiðandans. Sjáðu líka [hvernig á að þrífa parket og hugsa um það á veturna](/frettir/umhirda-parkets-a-veturna).
 
 ### Get ég olíuborið gólfið án fagmanns?
 

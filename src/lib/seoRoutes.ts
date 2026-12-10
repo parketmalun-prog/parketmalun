@@ -296,6 +296,7 @@ export function headTags(route: PrerenderRoute): string {
   return [
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}">`,
+    `<meta name="robots" content="index, follow, max-image-preview:large">`,
     `<link rel="canonical" href="${canonical}">`,
     ...alternates,
     `<meta property="og:title" content="${esc(route.title)}">`,

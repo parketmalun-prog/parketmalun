@@ -11,6 +11,14 @@ import { imgSources } from '@/lib/img'
 import { QuickRequestDialog } from '@/components/QuickRequestDialog'
 import { Closer } from '@/components/Closer'
 import { LineReveal } from '@/components/motionPrimitives'
+import { TextLink } from '@/components/TextLink'
+import { blogPostPath } from '@/i18n/config'
+import { installationCostPost } from '@/data/posts/installationCost'
+import { herringbonePatternsPost } from '@/data/posts/herringbonePatterns'
+import { subfloorPost } from '@/data/posts/subfloor'
+
+/** What people ask before they choose a floor. Untranslated guides are skipped. */
+const GUIDES = [installationCostPost, herringbonePatternsPost, subfloorPost]
 
 /**
  * Material bench: four plank samples laid side by side. Tone follows the wood,
@@ -168,6 +176,13 @@ export default function Catalog() {
             <Button to={path('contact')} variant="outline">
               {t.nav.contact}
             </Button>
+          </div>
+          <div className="flex flex-col items-center gap-4 pt-10">
+            {GUIDES.filter((post) => post.translations[lang].slug).map((post) => (
+              <TextLink key={post.id} to={blogPostPath(lang, post.translations[lang].slug)}>
+                {post.translations[lang].title}
+              </TextLink>
+            ))}
           </div>
         </div>
       </section>

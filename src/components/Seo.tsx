@@ -54,7 +54,7 @@ export function Seo({ title, description, noindex, canonicalPath, alternates, im
     document.title = title
     document.documentElement.lang = HTML_LANG[lang]
     if (description) upsertMeta('name', 'description', description)
-    upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow')
+    upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
     upsertMeta('property', 'og:locale', OG_LOCALE[lang])
     upsertMeta('property', 'og:title', title)
     if (description) upsertMeta('property', 'og:description', description)

@@ -12,6 +12,7 @@ import { sandOrReplacePost } from '@/data/posts/sandOrReplace'
 import { herringbonePatternsPost } from '@/data/posts/herringbonePatterns'
 import { oilOrLacquerPost } from '@/data/posts/oilOrLacquer'
 import { subfloorPost } from '@/data/posts/subfloor'
+import { winterCarePost } from '@/data/posts/winterCare'
 import { stairs } from '@/data/stairs'
 import { Seo } from '@/components/Seo'
 import { PhotoSlot } from '@/components/PhotoSlot'
@@ -124,6 +125,7 @@ export default function ServiceDetail() {
             {(key === 'parket' || key === 'slipun') && lang === 'is' && <TextLink to={path('stairs')}>{stairs.name}</TextLink>}
             {key === 'parket' && lang === 'is' && <TextLink to={blogPostPath(lang, subfloorPost.translations.is.slug)}>{subfloorPost.translations.is.title}</TextLink>}
             {key === 'slipun' && lang === 'is' && <TextLink to={blogPostPath(lang, oilOrLacquerPost.translations.is.slug)}>{oilOrLacquerPost.translations.is.title}</TextLink>}
+            {key === 'slipun' && lang === 'is' && <TextLink to={blogPostPath(lang, winterCarePost.translations.is.slug)}>{winterCarePost.translations.is.title}</TextLink>}
             {key === 'slipun' && <TextLink to={blogPostPath(lang, sandingGuideSlug[lang])}>{labels.guide}</TextLink>}
             {key === 'malun' && <TextLink to={blogPostPath(lang, paintingCostPost.translations[lang].slug)}>{paintingCostPost.translations[lang].title}</TextLink>}
           </div>

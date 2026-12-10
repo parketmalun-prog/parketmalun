@@ -41,7 +41,12 @@ export default function BlogPost() {
 
   const posts = publishedIn(data ?? [], lang)
   const post = posts.find((p) => p.translations[lang].slug === slug)
-  const others = posts.filter((p) => p.id !== post?.id).slice(0, 3)
+  // Same topic first, then the articles that follow this one. Always showing the
+  // three newest would leave the older guides without any link from an article.
+  const at = posts.findIndex((p) => p.id === post?.id)
+  const rest = [...posts.slice(at + 1), ...posts.slice(0, Math.max(at, 0))]
+  const sameTopic = (p: (typeof posts)[number]) => p.tags.some((tag) => post?.tags.includes(tag))
+  const others = [...rest.filter(sameTopic), ...rest.filter((p) => !sameTopic(p))].slice(0, 3)
 
   const alternates = useMemo(() => {
     if (!post) return undefined
@@ -83,6 +88,7 @@ export default function BlogPost() {
   const coverAlt = isEditorialCover ? editorialCoverCopy[lang].alt : tr.coverAlt || tr.title
   const coverCaption = isEditorialCover ? editorialCoverCopy[lang].caption : tr.coverCaption || tr.coverAlt
   const headings = articleHeadings(tr.body)
+  const otherLangs = LANGS.filter((l) => l !== lang && isTranslated(post, l))
   const contentsLabel = { is: 'Í þessari grein', en: 'In this guide', pl: 'W tym poradniku' }[lang]
 
   return (
@@ -149,13 +155,15 @@ export default function BlogPost() {
                     </li>
                   ))}
                 </ol>
-                <div className="mt-5 flex gap-4 border-t border-line pt-4">
-                  {LANGS.filter((l) => l !== lang && isTranslated(post, l)).map((l) => (
-                    <Link key={l} to={blogPostPath(l, post.translations[l].slug)} lang={l} hrefLang={l} className="u-link text-sm">
-                      {{ is: 'Íslenska', en: 'English', pl: 'Polski' }[l]}
-                    </Link>
-                  ))}
-                </div>
+                {otherLangs.length ? (
+                  <div className="mt-5 flex gap-4">
+                    {otherLangs.map((l) => (
+                      <Link key={l} to={blogPostPath(l, post.translations[l].slug)} lang={l} hrefLang={l} className="u-link text-sm">
+                        {{ is: 'Íslenska', en: 'English', pl: 'Polski' }[l]}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
               </nav>
             </aside>
           ) : null}
