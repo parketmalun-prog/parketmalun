@@ -10,6 +10,9 @@ import { paintingCostPost } from '@/data/posts/paintingCost'
 import { installationCostPost } from '@/data/posts/installationCost'
 import { sandOrReplacePost } from '@/data/posts/sandOrReplace'
 import { herringbonePatternsPost } from '@/data/posts/herringbonePatterns'
+import { oilOrLacquerPost } from '@/data/posts/oilOrLacquer'
+import { subfloorPost } from '@/data/posts/subfloor'
+import { stairs } from '@/data/stairs'
 import { Seo } from '@/components/Seo'
 import { PhotoSlot } from '@/components/PhotoSlot'
 import { Button } from '@/components/Button'
@@ -55,6 +58,13 @@ export default function ServiceDetail() {
           { '@type': 'ListItem', position: 2, name: t.nav.services, item: SITE_URL + path('services') },
           { '@type': 'ListItem', position: 3, name: service.title, item: url },
         ],
+      },
+      {
+        '@type': 'FAQPage', '@id': `${url}#faq`,
+        mainEntity: detail.faq.map((item) => ({
+          '@type': 'Question', name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
       },
     ],
   }
@@ -110,6 +120,10 @@ export default function ServiceDetail() {
             {key === 'parket' && <TextLink to={blogPostPath(lang, installationCostPost.translations[lang].slug)}>{installationCostPost.translations[lang].title}</TextLink>}
             {key === 'parket' && <TextLink to={blogPostPath(lang, herringbonePatternsPost.translations[lang].slug)}>{herringbonePatternsPost.translations[lang].title}</TextLink>}
             {(key === 'parket' || key === 'slipun') && <TextLink to={blogPostPath(lang, sandOrReplacePost.translations[lang].slug)}>{sandOrReplacePost.translations[lang].title}</TextLink>}
+            {/* Published in Icelandic only. */}
+            {(key === 'parket' || key === 'slipun') && lang === 'is' && <TextLink to={path('stairs')}>{stairs.name}</TextLink>}
+            {key === 'parket' && lang === 'is' && <TextLink to={blogPostPath(lang, subfloorPost.translations.is.slug)}>{subfloorPost.translations.is.title}</TextLink>}
+            {key === 'slipun' && lang === 'is' && <TextLink to={blogPostPath(lang, oilOrLacquerPost.translations.is.slug)}>{oilOrLacquerPost.translations.is.title}</TextLink>}
             {key === 'slipun' && <TextLink to={blogPostPath(lang, sandingGuideSlug[lang])}>{labels.guide}</TextLink>}
             {key === 'malun' && <TextLink to={blogPostPath(lang, paintingCostPost.translations[lang].slug)}>{paintingCostPost.translations[lang].title}</TextLink>}
           </div>
@@ -135,6 +149,7 @@ export default function ServiceDetail() {
             {serviceKeys.filter((other) => other !== key).map((other) => (
               <TextLink key={other} to={path(serviceRoute[other])}>{t.serviceFull[other]}</TextLink>
             ))}
+            {lang === 'is' && <TextLink to={path('stairs')}>{stairs.name}</TextLink>}
           </div>
         </nav>
       </section>

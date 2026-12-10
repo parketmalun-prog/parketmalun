@@ -1,4 +1,5 @@
 import { home as homeByLang } from '@/data/home'
+import { stairs } from '@/data/stairs'
 import { photos } from '@/data/photos'
 import { imgSources } from '@/lib/img'
 import { useContent, useLang, useUi } from '@/i18n/context'
@@ -20,8 +21,15 @@ const STRIP_TONES = ['espresso', 'sand', 'walnut', 'cream', 'espresso'] as const
 
 export default function Home() {
   const content = useContent(homeByLang)
-  const { path } = useLang()
+  const { lang, path } = useLang()
   const t = useUi()
+  const serviceCards = content.services.items.map((service) => ({
+    to: path(serviceRoute[service.key]),
+    name: service.name,
+    line: service.line,
+  }))
+  // Staircases: the page exists in Icelandic only, so the card does too.
+  if (lang === 'is') serviceCards.splice(2, 0, { to: path('stairs'), name: stairs.name, line: stairs.homeLine })
   const heroTall = imgSources(photos.hero)
   const heroWide = imgSources(photos.heroWide)
 
@@ -99,13 +107,13 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <nav aria-label={content.services.label} className="mt-12 grid gap-4 md:grid-cols-3">
-            {content.services.items.map((service) => (
-              <div key={service.key} className="bg-sand/45 p-6 lg:p-8">
+          <nav aria-label={content.services.label} className={`mt-12 grid gap-4 ${lang === 'is' ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'}`}>
+            {serviceCards.map((card) => (
+              <div key={card.to} className="bg-sand/45 p-6 lg:p-8">
                 <h3 className="font-display text-2xl font-semibold text-espresso">
-                  <TextLink to={path(serviceRoute[service.key])}>{service.name}</TextLink>
+                  <TextLink to={card.to}>{card.name}</TextLink>
                 </h3>
-                <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-walnut">{service.line}</p>
+                <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-walnut">{card.line}</p>
               </div>
             ))}
           </nav>

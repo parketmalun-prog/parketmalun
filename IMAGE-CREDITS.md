@@ -11,6 +11,7 @@ Revised 16 September 2026 with generated illustrations for the sanding guide.
 Revised 30 September 2026 with a generated article cover and contact background.
 Revised 13 October 2026: all published blog articles use company photographs.
 Revised 25 November 2026: three company photographs added for the herringbone and chevron article.
+Revised 10 December 2026: seven company photographs added for the oil or lacquer article and the subfloor article.
 
 ## Photographs in `public/photos` (shipped)
 
@@ -52,6 +53,9 @@ was generated or altered for this update.
 | real-after.jpg | sanding or replacement guide cover, sanding guide body |
 | real-service-slipun.jpg | sanding cost guide cover and body |
 | real-blog-sildarbein.jpg, real-blog-chevron.jpg, real-blog-sildarbein-lakk.jpg | herringbone and chevron article, cover and body |
+| real-blog-olia.jpg, real-blog-olia-prufa.jpg, real-blog-golfolia.jpg, real-blog-lakk.jpg | oil or lacquer article, cover and body |
+| real-stairs-hero.jpg, real-stairs-parket.jpg, real-stairs-tre.jpg, real-stairs-golf.jpg, real-stairs-brun.jpg, stairs-process.mp4 | staircase page, company photographs and footage |
+| real-blog-flotun.jpg, real-blog-undirlag-lim.jpg, real-blog-undirlag-sildarbein.jpg | subfloor article, cover and body |
 | real-work-malun-2.jpg | painting cost guide cover |
 
 The generated blog illustrations listed below remain archived in the

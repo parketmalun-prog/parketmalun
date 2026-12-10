@@ -32,6 +32,7 @@ export type RouteKey =
   | 'installation'
   | 'sanding'
   | 'painting'
+  | 'stairs'
   | 'portfolio'
   | 'catalog'
   | 'blog'
@@ -47,6 +48,7 @@ export const ROUTE_KEYS: RouteKey[] = [
   'installation',
   'sanding',
   'painting',
+  'stairs',
   'portfolio',
   'catalog',
   'blog',
@@ -69,6 +71,8 @@ export const SLUGS: Record<RouteKey, Record<Lang, string>> = {
   installation: { is: 'parketlogn', en: 'parquet-installation', pl: 'ukladanie-parkietu' },
   sanding: { is: 'parketslipun', en: 'floor-sanding', pl: 'cyklinowanie' },
   painting: { is: 'malun', en: 'interior-painting', pl: 'malowanie-wnetrz' },
+  // Icelandic only, see ICELANDIC_ONLY below.
+  stairs: { is: 'parket-a-stiga', en: '', pl: '' },
   portfolio: { is: 'verkefni', en: 'projects', pl: 'realizacje' },
   catalog: { is: 'parket', en: 'flooring', pl: 'parkiety' },
   blog: { is: 'frettir', en: 'blog', pl: 'blog' },
@@ -78,6 +82,17 @@ export const SLUGS: Record<RouteKey, Record<Lang, string>> = {
   terms: { is: 'skilmalar', en: 'terms', pl: 'regulamin' },
   cookies: { is: 'vefkokur', en: 'cookies', pl: 'pliki-cookie' },
   withdrawal: { is: 'rettur-til-ad-falla-fra-samningi', en: 'right-of-withdrawal', pl: 'prawo-odstapienia' },
+}
+
+/**
+ * Pages that exist in Icelandic alone (client, 10 Dec 2026: new pages are not
+ * translated). In English and Polish a link to one lands on the services page.
+ */
+const ICELANDIC_ONLY: ReadonlySet<RouteKey> = new Set<RouteKey>(['stairs'])
+
+/** Whether a page exists in a language. */
+export function hasPage(key: RouteKey, lang: Lang): boolean {
+  return lang === DEFAULT_LANG || !ICELANDIC_ONLY.has(key)
 }
 
 /** Path of a single article: the blog slug for the language plus the post slug. */
@@ -109,7 +124,7 @@ export function langPrefix(lang: Lang): string {
 /** Build an in-app path for a route key in a given language, with an optional hash. */
 export function pathFor(key: RouteKey, lang: Lang, hash?: string): string {
   const prefix = langPrefix(lang)
-  const slug = SLUGS[key][lang]
+  const slug = SLUGS[hasPage(key, lang) ? key : 'services'][lang]
   const base = slug ? `${prefix}/${slug}` : prefix || '/'
   return hash ? `${base}#${hash}` : base
 }

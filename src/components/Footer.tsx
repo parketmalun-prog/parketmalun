@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '@/data/site'
+import { stairs } from '@/data/stairs'
 import { useLang, useUi } from '@/i18n/context'
 import { reducedMotion } from './motionPrimitives'
 import { subscribeScroll } from '@/lib/smoothScroll'
@@ -22,12 +23,13 @@ import { LogoMark } from './Logo'
  */
 export function Footer() {
   const year = new Date().getFullYear()
-  const { path } = useLang()
+  const { lang, path } = useLang()
   const t = useUi()
 
   const serviceLinks = [
     { to: path('installation'), label: t.serviceFull.parket },
     { to: path('sanding'), label: t.serviceFull.slipun },
+    ...(lang === 'is' ? [{ to: path('stairs'), label: stairs.name }] : []),
     { to: path('painting'), label: t.serviceFull.malun },
     { to: path('catalog'), label: t.footer.linkCatalog },
   ]

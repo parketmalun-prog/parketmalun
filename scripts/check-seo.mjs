@@ -37,7 +37,7 @@ for (const [path, { route, html }] of pages) {
     }
   }
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
-  if (['installation', 'sanding', 'painting'].includes(route.page)) {
+  if (['installation', 'sanding', 'painting', 'stairs'].includes(route.page)) {
     const service = schemas.flatMap((schema) => schema['@graph'] ?? [schema]).find((schema) => schema['@type'] === 'Service')
     assert.equal(service?.url, SITE_URL + path, label + 'service structured data matches page')
   }

@@ -9,36 +9,6 @@
 export type PhotoMeta = { w: number; h: number; widths: number[] }
 
 export const photoManifest: Record<string, PhotoMeta> = {
-  "/photos/real-blog-chevron.jpg": {
-    "h": 1200,
-    "w": 900,
-    "widths": [
-      320,
-      640,
-      960,
-      1200
-    ]
-  },
-  "/photos/real-blog-sildarbein.jpg": {
-    "h": 1200,
-    "w": 900,
-    "widths": [
-      320,
-      640,
-      960,
-      1200
-    ]
-  },
-  "/photos/real-blog-sildarbein-lakk.jpg": {
-    "h": 1200,
-    "w": 900,
-    "widths": [
-      320,
-      640,
-      960,
-      1200
-    ]
-  },
   "/photos/after-floor.jpg": {
     "h": 600,
     "w": 900,
@@ -59,6 +29,16 @@ export const photoManifest: Record<string, PhotoMeta> = {
       900,
       960,
       1400
+    ]
+  },
+  "/photos/blog-malun-ibudar-verd-2026.jpg": {
+    "h": 810,
+    "w": 1440,
+    "widths": [
+      320,
+      640,
+      960,
+      1440
     ]
   },
   "/photos/blog-parketslipun-editorial-cover.jpg": {
@@ -349,6 +329,106 @@ export const photoManifest: Record<string, PhotoMeta> = {
       1050
     ]
   },
+  "/photos/real-blog-chevron.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-flotun.jpg": {
+    "h": 675,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-golfolia.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-lakk.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-olia-prufa.jpg": {
+    "h": 832,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-olia.jpg": {
+    "h": 675,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-sildarbein-lakk.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-sildarbein.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-undirlag-lim.jpg": {
+    "h": 675,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-blog-undirlag-sildarbein.jpg": {
+    "h": 675,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      1200
+    ]
+  },
   "/photos/real-contact.jpg": {
     "h": 333,
     "w": 900,
@@ -505,6 +585,58 @@ export const photoManifest: Record<string, PhotoMeta> = {
       1200
     ]
   },
+  "/photos/real-stairs-brun.jpg": {
+    "h": 1600,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      900,
+      960,
+      1080
+    ]
+  },
+  "/photos/real-stairs-golf.jpg": {
+    "h": 1000,
+    "w": 750,
+    "widths": [
+      320,
+      640,
+      750
+    ]
+  },
+  "/photos/real-stairs-hero.jpg": {
+    "h": 1020,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      900,
+      960,
+      1200
+    ]
+  },
+  "/photos/real-stairs-parket.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      900,
+      960,
+      1350
+    ]
+  },
+  "/photos/real-stairs-tre.jpg": {
+    "h": 1200,
+    "w": 900,
+    "widths": [
+      320,
+      640,
+      960,
+      975
+    ]
+  },
   "/photos/real-work-malun-2.jpg": {
     "h": 1200,
     "w": 900,
@@ -556,16 +688,6 @@ export const photoManifest: Record<string, PhotoMeta> = {
       320,
       640,
       900,
-      960,
-      1440
-    ]
-  },
-  "/photos/blog-malun-ibudar-verd-2026.jpg": {
-    "w": 1440,
-    "h": 810,
-    "widths": [
-      320,
-      640,
       960,
       1440
     ]

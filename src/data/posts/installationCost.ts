@@ -7,15 +7,15 @@ export const installationCostPost: Post = {
   cover: '/photos/real-pano-2.jpg',
   tags: ['Parketlögn'],
   createdAt: Date.UTC(2026, 9, 13, 9),
-  updatedAt: Date.UTC(2026, 9, 13, 9),
+  updatedAt: Date.UTC(2026, 11, 10, 9),
   publishedAt: Date.UTC(2026, 9, 13, 9),
   translations: {
     is: {
-      title: 'Hvað kostar parketlögn? Svona berðu tilboð saman',
+      title: 'Verð á parketi: hvað kostar að leggja parket?',
       slug: 'parketlogn-verd-tilbod',
-      excerpt: 'Parketið sjálft, undirlagið og vinnan eru ólíkir kostnaðarliðir. Sjáðu hvað á að fylgja tilboði og hvaða upplýsingar hjálpa við verðmat.',
-      seoTitle: 'Hvað kostar parketlögn? Verð og tilboð | Expert Parket',
-      seoDescription: 'Hvað kostar að leggja parket? Lestu um efni, undirlag, síldarbein og frágang. Fáðu frítt tilboð í Reykjavík, Kópavogi og Hafnarfirði.',
+      excerpt: 'Verð á parketi og verð á lögn eru tvennt ólíkt. Sjáðu hvað munar á harðparketi, viðarparketi og gegnheilu parketi og hvað á að fylgja tilboðinu.',
+      seoTitle: 'Verð á parketi: hvað kostar að leggja parket? | Expert Parket',
+      seoDescription: 'Hvað ræður verði á parketi og parketlögn? Harðparket, viðarparket og gegnheilt parket, undirlag og frágangur. Fáðu frítt tilboð í síma 785 7079.',
       coverAlt: 'Ljóst síldarbeinaparket í björtu rými, úr verkefnasafni Expert Parket og Mál.',
       coverCaption: 'Ljósmynd úr verkefnasafni Expert Parket og Mál.',
       body: `## Hvað ræður verði á parketlögn?
@@ -24,15 +24,26 @@ export const installationCostPost: Post = {
 
 Expert Parket og Mál býður [parketlögn í Reykjavík og víðar á Íslandi](/parketlogn). Hér er engin föst verðskrá fyrir vinnuna: endanlegt tilboð byggist á umfangi verksins og mati á undirlaginu.
 
+## Verð á parketi eftir gerð
+
+Parket er selt eftir fermetrum. Verðið ræðst mest af því hvað er í borðinu:
+
+- **Harðparket** er yfirleitt ódýrasti kosturinn. Yfirborðið er prentuð mynd af viði og þess vegna er ekki hægt að slípa það.
+- **Viðarparket** er lagskipt, með alvöru viði efst. Verðið fylgir viðartegundinni, breidd borðanna og þykkt slitlagsins. Þykkara slitlag má slípa oftar.
+- **Gegnheilt parket** er heill viður í gegn. Það kostar oft mest en má slípa mörgum sinnum.
+- **Fiskibein og chevron** kosta meira í lögn en beinir plankar. Skurðurinn er meiri, vinnan tekur lengri tíma og meira fer í afskurð.
+
+Ódýrt parket er ekki alltaf ódýrast þegar upp er staðið. Gólf sem má slípa upp endist oft lengur en gólf sem þarf að skipta út.
+
 ## Fimm kostnaðarliðir sem þarf að skoða
 
 1. **Parket og efni.** Tilgreindu vöru, magn, undirlag eða lím og afhendingu. Skoðaðu [vöruúrvalið](/parket) og staðfestu hvað fylgir efniskaupunum.
 2. **Afrif og förgun.** Gamalt gólfefni getur þurft að fara áður en ný lögn hefst. Skráðu hver sér um að fjarlægja það og flytja úrganginn.
-3. **Undirvinna.** Rakamæling, viðgerðir og jöfnun eru metin sérstaklega. Nýtt parket leysir ekki vandamál í undirlaginu.
+3. **Undirvinna.** Rakamæling, viðgerðir og flotun eru metin sérstaklega. Nýtt parket leysir ekki vandamál í gólfinu. Lestu um [undirlag fyrir parket og flotun](/frettir/undirlag-fyrir-parket).
 4. **Lögn og mynstur.** Plankar og síldarbein krefjast ólíkrar skipulagningar. Dyr, horn og mörg lítil herbergi geta aukið skurðarvinnuna.
 5. **Lokafrágangur.** Gólflistar, þröskuldar, tengingar við flísar, þrif og samþykktur ferðakostnaður þurfa að koma fram.
 
-## Dæmi: sömu fermetrar, ólíkt verk
+## Hvað kostar að leggja parket? Dæmi um tvö verk
 
 Hugsum okkur 40 m² stofu á tilbúnu undirlagi og 40 m² sem skiptast í gang og þrjú herbergi með gömlu gólfefni. Flatarmálið er það sama en seinna verkið getur þurft afrif, jöfnun og fleiri skurði. Þetta er dæmi um verkumfang, ekki verðtilboð eða lýsing á unnu verkefni.
 

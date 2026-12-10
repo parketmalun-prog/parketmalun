@@ -5,6 +5,7 @@ import type { PageMap } from './routes'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import ServiceDetail from './pages/ServiceDetail'
+import Stairs from './pages/Stairs'
 import Portfolio from './pages/Portfolio'
 import Catalog from './pages/Catalog'
 import Blog from './pages/Blog'
@@ -47,6 +48,7 @@ const pages: PageMap = {
   installation: ServiceDetail,
   sanding: ServiceDetail,
   painting: ServiceDetail,
+  stairs: Stairs,
   portfolio: Portfolio,
   catalog: Catalog,
   blog: Blog,

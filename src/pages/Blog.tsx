@@ -16,7 +16,7 @@ import { hashCode } from '@/lib/ids'
 import { serviceKeys, serviceRoute } from '@/data/site'
 
 /** Posts per page; page controls appear once the archive outgrows this. */
-const PAGE_SIZE = 6
+const PAGE_SIZE = 9
 
 /**
  * A post without its own cover borrows one from the stock panorama pool,

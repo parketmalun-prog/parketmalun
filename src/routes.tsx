@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import type { ComponentType } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { LANGS, SLUGS, langPrefix } from './i18n/config'
+import { LANGS, SLUGS, hasPage, langPrefix } from './i18n/config'
 import type { Lang } from './i18n/config'
 import { LanguageProvider } from './i18n/context'
 import { Layout } from './components/Layout'
@@ -20,6 +20,7 @@ export type PageKey =
   | 'installation'
   | 'sanding'
   | 'painting'
+  | 'stairs'
   | 'portfolio'
   | 'catalog'
   | 'blog'
@@ -42,6 +43,7 @@ const LANG_PAGES = [
   'installation',
   'sanding',
   'painting',
+  'stairs',
   'portfolio',
   'catalog',
   'blog',
@@ -73,7 +75,7 @@ export function AppRoutes({ pages }: { pages: PageMap }) {
       {LANGS.map((lang) => (
         <Route key={lang} path={langPrefix(lang) || '/'} element={<LangShell lang={lang} />}>
           <Route index element={createElement(pages.home)} />
-          {LANG_PAGES.map((key) => (
+          {LANG_PAGES.filter((key) => hasPage(key, lang)).map((key) => (
             <Route key={key} path={SLUGS[key][lang]} element={createElement(pages[key])} />
           ))}
           <Route path={`${SLUGS.blog[lang]}/:slug`} element={createElement(pages.blogPost)} />

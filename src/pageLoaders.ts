@@ -20,6 +20,7 @@ export const pageLoaders: Record<PageKey, () => Promise<{ default: ComponentType
   installation: () => import('./pages/ServiceDetail'),
   sanding: () => import('./pages/ServiceDetail'),
   painting: () => import('./pages/ServiceDetail'),
+  stairs: () => import('./pages/Stairs'),
   portfolio: () => import('./pages/Portfolio'),
   catalog: () => import('./pages/Catalog'),
   blog: () => import('./pages/Blog'),

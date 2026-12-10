@@ -46,9 +46,9 @@ type CatalogContent = {
  */
 export const catalogSeo: Record<Lang, SeoText> = {
   is: {
-    title: 'Vöruúrval | Eikarparket, fiskibein og chevron | Expert Parket og Mál',
+    title: 'Eikarparket í plönkum, fiskibeini og chevron | Expert Parket',
     description:
-      'Hollenskt eikarparket frá Real Dutch Floor: plankar, fiskibein og chevron. Frí skoðun á staðnum og skriflegt tilboð sem stendur.',
+      'Eikarparket frá Real Dutch Floor í plönkum, fiskibeini og chevron. Við útvegum parketið og leggjum það. Frí skoðun og skriflegt tilboð.',
   },
   en: {
     title: 'Flooring | Oak parquet, herringbone and chevron | Expert Parket og Mál',

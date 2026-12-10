@@ -7,6 +7,8 @@ import {
 import { useContent, useLang, useUi } from '@/i18n/context'
 import { Seo } from '@/components/Seo'
 import { serviceRoute } from '@/data/site'
+import { stairs } from '@/data/stairs'
+import type { Service } from '@/data/services'
 import { PhotoSlot } from '@/components/PhotoSlot'
 import { photos } from '@/data/photos'
 import { imgSources } from '@/lib/img'
@@ -20,6 +22,9 @@ import { Wipe } from '@/components/motionPrimitives'
  * Index-mapped, so it survives a reordered services array.
  */
 const SERVICE_TONES = ['espresso', 'walnut', 'sand'] as const
+
+const craftPhoto = (key: Service['key']) => (key === 'stigar' ? stairs.hero.src : photos.craft[key])
+const pageOf = (key: Service['key']) => (key === 'stigar' ? 'stairs' : serviceRoute[key])
 
 export default function Services() {
   const services = useContent(servicesByLang)
@@ -91,7 +96,7 @@ export default function Services() {
                 <PhotoSlot
                   aspect="3/4"
                   tone={SERVICE_TONES[active % SERVICE_TONES.length]}
-                  src={services[active] ? photos.craft[services[active].key] : undefined}
+                  src={services[active] ? craftPhoto(services[active].key) : undefined}
                   alt={services[active]?.title ?? ''}
                   sizes="(min-width: 1024px) 40vw, 100vw"
                 />
@@ -127,7 +132,7 @@ export default function Services() {
                     <PhotoSlot
                     aspect="4/3"
                     tone={SERVICE_TONES[i % SERVICE_TONES.length]}
-                    src={photos.craft[s.key]}
+                    src={craftPhoto(s.key)}
                     alt={s.title}
                     sizes="100vw"
                   />
@@ -156,7 +161,7 @@ export default function Services() {
                 </ul>
 
                 <div className="pt-9">
-                  <TextLink to={path(serviceRoute[s.key])}>{s.title}</TextLink>
+                  <TextLink to={path(pageOf(s.key))}>{s.title}</TextLink>
                   <div className="mt-5"><TextLink to={path('contact')}>{s.cta}</TextLink></div>
                 </div>
               </article>

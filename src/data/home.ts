@@ -86,7 +86,7 @@ const is: HomeContent = {
   services: {
     label: 'Þjónusta',
     title: 'Parketlögn og parketslípun á Íslandi',
-    lead: 'Við leggjum nýtt parket, slípum viðargólf og málum innanhúss. Þjónusta í Reykjavík, Hafnarfirði og um allt Ísland. Veldu þjónustu eða sendu okkur myndir og fermetrafjölda til að fá tilboð.',
+    lead: 'Við leggjum nýtt parket, klæðum stiga, slípum viðargólf og málum innanhúss. Þjónusta í Reykjavík, Hafnarfirði og um allt Ísland. Veldu þjónustu eða sendu okkur myndir og fermetrafjölda til að fá tilboð.',
     items: [
       {
         key: 'parket',

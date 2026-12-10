@@ -1,4 +1,4 @@
-import { LANGS, HTML_LANG, OG_LOCALE, SITE_URL, blogPostPath, pathFor } from '@/i18n/config'
+import { LANGS, HTML_LANG, OG_LOCALE, SITE_URL, blogPostPath, hasPage, pathFor } from '@/i18n/config'
 import type { Lang, RouteKey } from '@/i18n/config'
 import type { PageKey } from '@/routes'
 import { ui } from '@/i18n/ui'
@@ -6,6 +6,7 @@ import { site } from '@/data/site'
 import { home } from '@/data/home'
 import { servicesSeo } from '@/data/services'
 import { serviceDetails } from '@/data/serviceDetails'
+import { stairs } from '@/data/stairs'
 import { installationUpdated } from '@/data/installation'
 import { serviceKeys, serviceRoute } from '@/data/site'
 import { portfolioSeo } from '@/data/portfolio'
@@ -66,7 +67,12 @@ function organisation(): object {
     url: SITE_URL,
     logo: LOGO,
     image: SHARE_CARD,
-    areaServed: { '@type': 'Country', name: 'Iceland' },
+    areaServed: [
+      ...['Reykjavík', 'Kópavogur', 'Hafnarfjörður', 'Garðabær', 'Mosfellsbær', 'Seltjarnarnes'].map(
+        (name) => ({ '@type': 'City', name }),
+      ),
+      { '@type': 'Country', name: 'Iceland' },
+    ],
     // Registration details as entered in fyrirtaekjaskra, see site.ts.
     taxID: site.kennitala,
     vatID: site.vsk,
@@ -138,6 +144,8 @@ function seoFor(key: RouteKey, lang: Lang): { title: string; description: string
     case 'sanding':
     case 'painting':
       return serviceDetails[lang][key]
+    case 'stairs':
+      return stairs.seo
     case 'portfolio':
       return portfolioSeo[lang]
     case 'catalog':
@@ -165,6 +173,7 @@ const FIXED_KEYS: RouteKey[] = [
   'installation',
   'sanding',
   'painting',
+  'stairs',
   'portfolio',
   'catalog',
   'blog',
@@ -177,8 +186,8 @@ const FIXED_KEYS: RouteKey[] = [
 ]
 
 function extraSchema(key: RouteKey, lang: Lang, path: string): object[] {
-  // ServiceDetail renders its own schema in SSR and during browser navigation.
-  if (key === 'installation' || key === 'sanding' || key === 'painting') return []
+  // Service pages render their own schema in SSR and during browser navigation.
+  if (key === 'installation' || key === 'sanding' || key === 'painting' || key === 'stairs') return []
   const label = key === 'home' ? null : ui[lang].nav[key as 'services'] ?? seoFor(key, lang).title
   const crumbs = label ? [breadcrumb(lang, label, path)] : []
   switch (key) {
@@ -201,10 +210,22 @@ function extraSchema(key: RouteKey, lang: Lang, path: string): object[] {
   }
 }
 
+/** Last substantive revision of the Icelandic page, for the sitemap. The Icelandic copy moves on its own. */
+const ICELANDIC_REVISED: Partial<Record<RouteKey, string>> = {
+  home: '2026-12-10',
+  services: '2026-12-10',
+  stairs: '2026-12-10',
+  installation: '2026-12-10',
+  sanding: '2026-12-10',
+  painting: '2026-12-10',
+  catalog: '2026-12-10',
+  blog: '2026-12-10',
+}
+
 /** Every page the build writes to disk. */
 export const PRERENDER_ROUTES: PrerenderRoute[] = [
   ...FIXED_KEYS.flatMap((key) =>
-    LANGS.map((lang) => {
+    LANGS.filter((lang) => hasPage(key, lang)).map((lang) => {
       const path = pathFor(key, lang)
       const seo = seoFor(key, lang)
       return {
@@ -213,8 +234,11 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
         lang,
         title: seo.title,
         description: seo.description,
-        ...(key === 'installation' ? { lastModified: installationUpdated } : {}),
-        alternates: Object.fromEntries(LANGS.map((l) => [l, pathFor(key, l)])),
+        lastModified:
+          (lang === 'is' ? ICELANDIC_REVISED[key] : undefined) ??
+          (key === 'installation' ? installationUpdated : undefined),
+        ...(key === 'stairs' ? { image: stairs.hero.src, imageAlt: stairs.hero.alt } : {}),
+        alternates: Object.fromEntries(LANGS.filter((l) => hasPage(key, l)).map((l) => [l, pathFor(key, l)])),
         jsonLd: extraSchema(key, lang, path),
       }
     }),
@@ -265,7 +289,7 @@ export function headTags(route: PrerenderRoute): string {
     `<link rel="alternate" hreflang="x-default" href="${abs(route.alternates.is ?? route.path)}">`,
   )
 
-  const otherLocales = LANGS.filter((l) => l !== route.lang).map(
+  const otherLocales = LANGS.filter((l) => l !== route.lang && route.alternates[l]).map(
     (l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`,
   )
 

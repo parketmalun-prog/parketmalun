@@ -3,9 +3,13 @@ import { paintingCostPost } from './posts/paintingCost'
 import { installationCostPost } from './posts/installationCost'
 import { sandOrReplacePost } from './posts/sandOrReplace'
 import { herringbonePatternsPost } from './posts/herringbonePatterns'
+import { oilOrLacquerPost } from './posts/oilOrLacquer'
+import { subfloorPost } from './posts/subfloor'
 
 /** Articles published with the website. Edit here and deploy, independently of browser storage. */
 export const publishedPosts: Post[] = [
+  subfloorPost,
+  oilOrLacquerPost,
   herringbonePatternsPost,
   installationCostPost,
   sandOrReplacePost,
@@ -17,7 +21,7 @@ export const publishedPosts: Post[] = [
     cover: '/photos/real-service-slipun.jpg',
     tags: ['Parketslípun'],
     createdAt: Date.UTC(2026, 8, 16, 9),
-    updatedAt: Date.UTC(2026, 9, 13, 9),
+    updatedAt: Date.UTC(2026, 11, 10, 9),
     publishedAt: Date.UTC(2026, 8, 16, 9),
     translations: {
       is: {
@@ -52,7 +56,7 @@ Laus borð, brotnar brúnir og djúpir blettir geta kallað á viðgerð eða sk
 
 ### 4. Lakk, olía eða breyttur litur
 
-Val á efni, undirbúningi og fjölda umferða hefur áhrif á kostnað og tímasetningar. **Lakk** myndar verndandi filmu; velja þarf kerfi sem hæfir álaginu. **Olía eða harðvaxolía** kallar á viðhald sem samræmist viðkomandi vöru. Ósk um ljósari eða dekkri tón ætti að fylgja verðbeiðninni strax. Biddu um prufu á viðnum áður en liturinn er ákveðinn.
+Val á efni, undirbúningi og fjölda umferða hefur áhrif á kostnað og tímasetningar. **Lakk** myndar verndandi filmu; velja þarf kerfi sem hæfir álaginu. **Olía eða harðvaxolía** kallar á viðhald sem samræmist viðkomandi vöru. Ósk um ljósari eða dekkri tón ætti að fylgja verðbeiðninni strax. Biddu um prufu á viðnum áður en liturinn er ákveðinn. Sjáðu [samanburð á olíu og lakki](/frettir/oliubera-eda-lakka-parket).
 
 ### 5. Aðgengi og húsgögn
 

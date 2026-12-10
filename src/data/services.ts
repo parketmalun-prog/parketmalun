@@ -1,5 +1,6 @@
 import type { Lang } from '@/i18n/config'
 import type { ServiceKey } from './site'
+import { stairs } from './stairs'
 
 /**
  * Services page content, PLANKI edition. Concrete craftsman voice, no dashes,
@@ -7,7 +8,8 @@ import type { ServiceKey } from './site'
  */
 
 export type Service = {
-  key: ServiceKey
+  /** 'stigar' has a page of its own, in Icelandic only. */
+  key: ServiceKey | 'stigar'
   title: string
   /** One concrete positioning line under the title. */
   intro: string
@@ -30,7 +32,7 @@ export const servicesIntro: Record<Lang, Intro> = {
   is: {
     title: 'Þjónusta',
     label: 'Sérgreinar',
-    lead: 'Þrjár sérgreinar undir sama þaki: parketlögn, parketslípun og málun. Sama teymið sér verkið frá skoðun að verklokum.',
+    lead: 'Fjórar sérgreinar undir sama þaki: parketlögn, parketslípun, stigar og málun. Sama teymið sér verkið frá skoðun að verklokum.',
   },
   en: {
     title: 'Services',
@@ -98,6 +100,7 @@ export const services: Record<Lang, Service[]> = {
       ],
       cta: 'Fáðu tilboð í slípun',
     },
+    { key: 'stigar', title: stairs.name, cta: stairs.cta, ...stairs.service },
     {
       key: 'malun',
       title: 'Málun',

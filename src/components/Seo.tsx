@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLang } from '@/i18n/context'
 import type { Lang } from '@/i18n/config'
-import { LANGS, DEFAULT_LANG, HTML_LANG, OG_LOCALE, SITE_URL, parsePath, pathFor } from '@/i18n/config'
+import { LANGS, DEFAULT_LANG, HTML_LANG, OG_LOCALE, SITE_URL, hasPage, parsePath, pathFor } from '@/i18n/config'
 import { photoManifest } from '@/data/photoManifest'
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -85,7 +85,7 @@ export function Seo({ title, description, noindex, canonicalPath, alternates, im
     // Rebuild hreflang alternates for the current page across all languages.
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
     if (!noindex) {
-      for (const l of LANGS.filter((l) => !alternates || alternates[l])) {
+      for (const l of LANGS.filter((l) => (alternates ? alternates[l] : hasPage(key, l)))) {
         const link = document.createElement('link')
         link.setAttribute('rel', 'alternate')
         link.setAttribute('hreflang', HTML_LANG[l])
