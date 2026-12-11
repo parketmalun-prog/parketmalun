@@ -95,6 +95,34 @@ function cabinetPosts(): Plugin {
 }
 
 /**
+ * `virtual:cabinet-links`: only the titles and addresses of those articles, so
+ * a service page can link to them without carrying their full text.
+ */
+function cabinetLinks(): Plugin {
+  const id = 'virtual:cabinet-links'
+  const resolved = `\0${id}`
+  const file = path.resolve(__dirname, '.generated/cabinet-posts.json')
+  type Row = { tags: string[] | null; published_at: string | null; translations: Record<string, { title?: string; slug?: string }> }
+  return {
+    name: 'epm-cabinet-links',
+    resolveId: (source) => (source === id ? resolved : null),
+    load(source) {
+      if (source !== resolved) return null
+      const rows: Row[] = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []
+      const links = [...rows]
+        .sort((a, b) => Date.parse(b.published_at ?? '') - Date.parse(a.published_at ?? ''))
+        .flatMap((row) =>
+          ['is', 'en', 'pl'].flatMap((lang) => {
+            const { title, slug } = row.translations[lang] ?? {}
+            return title && slug ? [{ lang, title, slug, tags: row.tags ?? [] }] : []
+          }),
+        )
+      return `export default ${JSON.stringify(links)}`
+    },
+  }
+}
+
+/**
  * Makes `npm run preview` resolve prerendered pages the way a static host does.
  *
  * Vite's preview server only serves `dist/en/services/index.html` for a URL
@@ -124,7 +152,7 @@ function previewCleanUrls(): Plugin {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), cabinetPosts(), devApi(), preloadFonts(), previewCleanUrls()],
+  plugins: [react(), cabinetPosts(), cabinetLinks(), devApi(), preloadFonts(), previewCleanUrls()],
   server: {
     // The preview harness picks a free port and hands it over as PORT; Vite
     // reads no such variable on its own, so without this it would bind its

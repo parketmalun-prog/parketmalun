@@ -106,7 +106,7 @@ export const services: Record<Lang, Service[]> = {
       title: 'Málun',
       intro: 'Loft, veggir og listar kláraðir í sömu verkferð og gólfið.',
       paragraphs: [
-        'Þegar gólfvinnan er búin er rétti tíminn til að mála: engin hætta á málningarslettum á nýslípað gólf og heimilið raskast bara einu sinni. Við spörtlum, grunnum og málum loft, veggi og gólflista með hreinni línu.',
+        'Yfirleitt er best að mála loft og veggi áður en gólfið er slípað og laga svo það sem þarf í lokin. Þá lenda engar slettur á nýju yfirborði og heimilið raskast bara einu sinni. Við spörtlum, grunnum og málum loft, veggi og gólflista með hreinni línu.',
         'Við notum vandaða innimálningu sem þolir þrif og segjum þér nákvæmlega hvaða litakerfi og gljástig hentar hverju rými. Verkinu er skilað með hreinum köntum og engum slettum.',
       ],
       includes: [
@@ -159,7 +159,7 @@ export const services: Record<Lang, Service[]> = {
       title: 'Painting',
       intro: 'Ceilings, walls and trim finished in the same visit as the floor.',
       paragraphs: [
-        'Once the floor work is done, that is the right moment to paint: no risk of splatter on a freshly sanded floor and your home is disrupted only once. We fill, prime and paint ceilings, walls and skirting with clean lines.',
+        'It is usually best to paint ceilings and walls before the floor is sanded and touch up at the end: no splatter on the new finish and your home is disrupted only once. We fill, prime and paint ceilings, walls and skirting with clean lines.',
         'We use quality interior paint that stands up to cleaning and tell you exactly which colour system and sheen suits each room. The job is handed over with clean edges and no spatter.',
       ],
       includes: [
@@ -212,7 +212,7 @@ export const services: Record<Lang, Service[]> = {
       title: 'Malowanie',
       intro: 'Sufity, ściany i listwy wykończone podczas tych samych prac co podłoga.',
       paragraphs: [
-        'Gdy prace podłogowe są skończone, to właściwy moment na malowanie: bez ryzyka plam na świeżo cyklinowanej podłodze, a dom przechodzi remont tylko raz. Szpachlujemy, gruntujemy i malujemy sufity, ściany i listwy z czystą linią.',
+        'Zwykle najlepiej pomalować sufity i ściany przed cyklinowaniem, a na koniec zrobić drobne poprawki: bez plam na nowym wykończeniu, a dom przechodzi remont tylko raz. Szpachlujemy, gruntujemy i malujemy sufity, ściany i listwy z czystą linią.',
         'Używamy dobrej farby wewnętrznej, która wytrzymuje mycie, i mówimy dokładnie, jaki system kolorów i stopień połysku pasuje do każdego pomieszczenia. Pracę oddajemy z czystymi krawędziami i bez plam.',
       ],
       includes: [

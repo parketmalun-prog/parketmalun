@@ -219,7 +219,7 @@ const is: HomeContent = {
       },
       {
         q: 'Get ég fengið parket og málun í sama verki?',
-        a: 'Já, og það er yfirleitt skynsamlegast. Málað er eftir gólfvinnuna svo heimilið raskast bara einu sinni.',
+        a: 'Já, og það er yfirleitt skynsamlegast. Við málum loft og veggi fyrst, vinnum svo gólfið og lögum málninguna í lokin. Þannig raskast heimilið bara einu sinni.',
       },
     ],
   },
@@ -373,7 +373,7 @@ const en: HomeContent = {
       },
       {
         q: 'Can I have parquet and painting in one job?',
-        a: 'Yes, and it usually makes the most sense. We paint after the floor work so your home is disrupted only once.',
+        a: 'Yes, and it usually makes the most sense. We paint ceilings and walls first, do the floor next and touch up at the end, so your home is disrupted only once.',
       },
     ],
   },
@@ -527,7 +527,7 @@ const pl: HomeContent = {
       },
       {
         q: 'Czy mogę zamówić parkiet i malowanie w jednej pracy?',
-        a: 'Tak i zwykle to ma największy sens. Malujemy po pracach podłogowych, więc dom przechodzi remont tylko raz.',
+        a: 'Tak i zwykle to ma największy sens. Najpierw malujemy sufity i ściany, potem robimy podłogę, a na końcu drobne poprawki, więc dom przechodzi remont tylko raz.',
       },
     ],
   },

@@ -25,6 +25,12 @@ declare module 'virtual:cabinet-posts' {
   export default rows
 }
 
+/** Titles and addresses of the same articles, newest first, for links from the service pages. */
+declare module 'virtual:cabinet-links' {
+  const links: { lang: string; title: string; slug: string; tags: string[] }[]
+  export default links
+}
+
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }

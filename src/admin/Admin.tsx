@@ -6,12 +6,32 @@ import { LogoMark } from '@/components/Logo'
 import { AdminShell } from './components/AdminShell'
 import { Button, Card, Field, Input } from './components/kit'
 
-const Dashboard = lazy(() => import('./pages/Dashboard'))
-const Enquiries = lazy(() => import('./pages/Enquiries'))
-const Links = lazy(() => import('./pages/Links'))
-const Posts = lazy(() => import('./pages/Posts'))
-const PostEditor = lazy(() => import('./pages/PostEditor'))
-const Settings = lazy(() => import('./pages/Settings'))
+/** When the panel last reloaded itself, so a page that is truly gone cannot loop. */
+const RELOADED = 'ep-admin-reloaded'
+
+/**
+ * A panel left open across a deploy still asks for the old page files, which no
+ * longer exist, and the screen stays empty. Reloading once picks up the new
+ * version at the address the user was already going to.
+ */
+function page<T extends React.ComponentType>(load: () => Promise<{ default: T }>) {
+  return lazy(() =>
+    load().catch((error: unknown) => {
+      const last = Number(sessionStorage.getItem(RELOADED) ?? 0)
+      if (Date.now() - last < 60_000) throw error
+      sessionStorage.setItem(RELOADED, String(Date.now()))
+      window.location.reload()
+      return new Promise<{ default: T }>(() => undefined)
+    }),
+  )
+}
+
+const Dashboard = page(() => import('./pages/Dashboard'))
+const Enquiries = page(() => import('./pages/Enquiries'))
+const Links = page(() => import('./pages/Links'))
+const Posts = page(() => import('./pages/Posts'))
+const PostEditor = page(() => import('./pages/PostEditor'))
+const Settings = page(() => import('./pages/Settings'))
 
 /** Keeps the panel out of search results whatever the host is configured to do. */
 function useNoIndex() {

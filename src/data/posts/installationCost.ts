@@ -7,15 +7,15 @@ export const installationCostPost: Post = {
   cover: '/photos/real-pano-2.jpg',
   tags: ['Parketlögn'],
   createdAt: Date.UTC(2026, 9, 13, 9),
-  updatedAt: Date.UTC(2026, 11, 10, 9),
+  updatedAt: Date.UTC(2026, 11, 11, 14),
   publishedAt: Date.UTC(2026, 9, 13, 9),
   translations: {
     is: {
       title: 'Verð á parketi: hvað kostar að leggja parket?',
       slug: 'parketlogn-verd-tilbod',
-      excerpt: 'Verð á parketi og verð á lögn eru tvennt ólíkt. Sjáðu hvað munar á harðparketi, viðarparketi og gegnheilu parketi og hvað á að fylgja tilboðinu.',
-      seoTitle: 'Verð á parketi: hvað kostar að leggja parket? | Expert Parket',
-      seoDescription: 'Hvað ræður verði á parketi og parketlögn? Harðparket, viðarparket og gegnheilt parket, undirlag og frágangur. Fáðu frítt tilboð í síma 785 7079.',
+      excerpt: 'Hvað kostar parket á fermetra og hvað bætist við þegar það er lagt? Hér eru dæmi um verð úr íslenskum verslunum og listi yfir það sem á að fylgja tilboði í lögn.',
+      seoTitle: 'Verð á parketi á fermetra: dæmi og tilboð | Expert Parket',
+      seoDescription: 'Hvað kostar parket? Harðparket frá um 1.500 kr. á fermetra, viðarparket frá um 12.000 kr. Sjáðu hvað bætist við í lögn og fáðu frítt tilboð.',
       coverAlt: 'Ljóst síldarbeinaparket í björtu rými, úr verkefnasafni Expert Parket og Mál.',
       coverCaption: 'Ljósmynd úr verkefnasafni Expert Parket og Mál.',
       body: `## Hvað ræður verði á parketlögn?
@@ -24,13 +24,26 @@ export const installationCostPost: Post = {
 
 Expert Parket og Mál býður [parketlögn í Reykjavík og víðar á Íslandi](/parketlogn). Hér er engin föst verðskrá fyrir vinnuna: endanlegt tilboð byggist á umfangi verksins og mati á undirlaginu.
 
-## Verð á parketi eftir gerð
+## Verð á parketi á fermetra: dæmi úr verslunum
 
-Parket er selt eftir fermetrum. Verðið ræðst mest af því hvað er í borðinu:
+**Harðparket fæst frá um 1.500 kr. á fermetra, viðarparket kostar oft 12.000 til 20.000 kr. og gegnheilt parket 14.000 til 27.000 kr.** Þetta er verð á efninu sjálfu, án lagningar. Við skoðuðum vefi BAUHAUS, Birgisson og Egils Árnasonar 11. desember 2026:
 
-- **Harðparket** er yfirleitt ódýrasti kosturinn. Yfirborðið er prentuð mynd af viði og þess vegna er ekki hægt að slípa það.
+- **Einfalt harðparket, 6 mm:** 1.495 kr. á fermetra.
+- **Harðparket í fiskibeini, 8 mm:** 3.995 kr.
+- **Vandað harðparket, 12 til 14 mm:** 5.890 til 8.990 kr.
+- **Viðarparket úr eik:** 12.390 til 16.842 kr.
+- **Viðarparket í fiskibeini:** 19.900 kr.
+- **Gegnheilt parket, 16 til 22 mm:** 14.283 til 26.681 kr.
+
+Þetta eru dæmi til viðmiðunar, ekki tilboð frá Expert Parket og Mál. Verð breytast og tilboð koma og fara, svo staðfestu þau áður en þú kaupir.
+
+**Reiknidæmi:** Í 30 m² stofu með 10% afskurði þarf 33 m² af parketi. Einfalt harðparket á 1.495 kr. kostar þá um 49.000 kr. en viðarparket á 12.390 kr. um 409.000 kr. Við það bætast undirlag, listar og vinna.
+
+### Af hverju er svona mikill munur á verði?
+
+- **Harðparket** er með prentaðri mynd af viði. Það er slitsterkt en ekki hægt að slípa það.
 - **Viðarparket** er lagskipt, með alvöru viði efst. Verðið fylgir viðartegundinni, breidd borðanna og þykkt slitlagsins. Þykkara slitlag má slípa oftar.
-- **Gegnheilt parket** er heill viður í gegn. Það kostar oft mest en má slípa mörgum sinnum.
+- **Gegnheilt parket** er heill viður í gegn og má slípa mörgum sinnum.
 - **Fiskibein og chevron** kosta meira í lögn en beinir plankar. Skurðurinn er meiri, vinnan tekur lengri tíma og meira fer í afskurð.
 
 Ódýrt parket er ekki alltaf ódýrast þegar upp er staðið. Gólf sem má slípa upp endist oft lengur en gólf sem þarf að skipta út.

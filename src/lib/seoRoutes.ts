@@ -213,12 +213,12 @@ function extraSchema(key: RouteKey, lang: Lang, path: string): object[] {
 
 /** Last substantive revision of the Icelandic page, for the sitemap. The Icelandic copy moves on its own. */
 const ICELANDIC_REVISED: Partial<Record<RouteKey, string>> = {
-  home: '2026-12-10',
-  services: '2026-12-10',
+  home: '2026-12-11',
+  services: '2026-12-11',
   stairs: '2026-12-10',
   installation: '2026-12-10',
   sanding: '2026-12-10',
-  painting: '2026-12-10',
+  painting: '2026-12-11',
   catalog: '2026-12-10',
   blog: '2026-12-10',
 }

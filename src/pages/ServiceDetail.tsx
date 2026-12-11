@@ -1,3 +1,4 @@
+import cabinetLinks from 'virtual:cabinet-links'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, useUi } from '@/i18n/context'
 import { blogPostPath, parsePath, SITE_URL } from '@/i18n/config'
@@ -29,6 +30,9 @@ const sandingGuideSlug = {
   pl: 'cyklinowanie-parkietu-islandia-cena-czas-przygotowanie',
 }
 
+/** The topic the panel files an article under, per service. */
+const articleTopic = { parket: 'Parketlögn', slipun: 'Parketslípun', malun: 'Málun' } as const
+
 export default function ServiceDetail() {
   const { lang, path } = useLang()
   const t = useUi()
@@ -38,6 +42,8 @@ export default function ServiceDetail() {
   const key = serviceKeys.find((key) => serviceRoute[key] === route)!
   const service = services[lang].find((service) => service.key === key)!
   const labels = serviceLabels[lang]
+  // New articles from the panel, so each one is linked from its service page.
+  const guides = cabinetLinks.filter((link) => link.lang === lang && link.tags.includes(articleTopic[key])).slice(0, 4)
   const url = SITE_URL + path(route)
   const schema = {
     '@context': 'https://schema.org',
@@ -128,6 +134,7 @@ export default function ServiceDetail() {
             {key === 'slipun' && lang === 'is' && <TextLink to={blogPostPath(lang, winterCarePost.translations.is.slug)}>{winterCarePost.translations.is.title}</TextLink>}
             {key === 'slipun' && <TextLink to={blogPostPath(lang, sandingGuideSlug[lang])}>{labels.guide}</TextLink>}
             {key === 'malun' && <TextLink to={blogPostPath(lang, paintingCostPost.translations[lang].slug)}>{paintingCostPost.translations[lang].title}</TextLink>}
+            {guides.map((guide) => <TextLink key={guide.slug} to={blogPostPath(lang, guide.slug)}>{guide.title}</TextLink>)}
           </div>
         </aside>
       </section>
