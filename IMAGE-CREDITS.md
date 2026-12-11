@@ -168,6 +168,12 @@ confirmation from Planki Parket ehf. or Real Dutch Floor has still not been
 asked for and answered. `src/components/ParquetSwatch.tsx` stays in the
 repository as the drawn fallback if it is ever refused.
 
+## Guide photographs, December 2026
+
+Downloaded from Envato on 11 December 2026 for the guide on vinyl and wooden
+floors: blog-vinyl-eda-parket (0a50ae73), blog-vinyl-lagt (01b597a9),
+blog-forstofa-skor (69cedac6), blog-stofa-vidargolf (03a3adfb).
+
 ## Other assets
 
 `public/logo.webp`, `public/logo-320.webp`, `public/favicon.svg` and

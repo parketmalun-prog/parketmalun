@@ -1,3 +1,4 @@
+import { PHOTO_BUCKET } from '@/lib/img'
 import type { Backend, Enquiry, LinkClick, Post, TrackedLink, VisitEvent } from './types'
 
 /**
@@ -43,7 +44,7 @@ const ms = (value: string | null) => (value ? Date.parse(value) : 0)
 
 /* ---------------------------------- rows ---------------------------------- */
 
-type PostRow = {
+export type PostRow = {
   id: string
   status: Post['status']
   source_lang: Post['sourceLang']
@@ -55,7 +56,7 @@ type PostRow = {
   translations: Post['translations']
 }
 
-const toPost = (r: PostRow): Post => ({
+export const toPost = (r: PostRow): Post => ({
   id: r.id,
   status: r.status,
   sourceLang: r.source_lang,
@@ -139,6 +140,22 @@ export function createSupabaseBackend(url: string, key: string): Backend {
     },
     async deletePost(id) {
       await request(ctx, `posts?id=eq.${id}`, { method: 'DELETE', headers: headers(ctx) })
+    },
+    async uploadPhoto(photo, name) {
+      const res = await fetch(`${ctx.url}/storage/v1/object/${PHOTO_BUCKET}/${name}`, {
+        method: 'POST',
+        headers: headers(ctx, {
+          'Content-Type': photo.type || 'image/jpeg',
+          // Names carry a random id, so a photo never changes under its address.
+          'Cache-Control': 'max-age=31536000',
+        }),
+        body: photo,
+      })
+      if (!res.ok) {
+        const detail = await res.text().catch(() => '')
+        throw new Error(`Supabase ${res.status}: ${detail.slice(0, 200) || res.statusText}`)
+      }
+      return `${ctx.url}/storage/v1/object/public/${PHOTO_BUCKET}/${name}`
     },
 
     async listEnquiries() {

@@ -73,6 +73,28 @@ function preloadFonts(): Plugin {
 }
 
 /**
+ * `virtual:cabinet-posts`: the articles published from the admin panel, as
+ * scripts/pull-posts.mjs left them just before the build. Missing file means
+ * none, so the dev server and a plain local build need no setup. Both the
+ * browser and the prerender build read the same file, which is what keeps the
+ * written HTML and the hydrated page identical.
+ */
+function cabinetPosts(): Plugin {
+  const id = 'virtual:cabinet-posts'
+  const resolved = `\0${id}`
+  const file = path.resolve(__dirname, '.generated/cabinet-posts.json')
+  return {
+    name: 'epm-cabinet-posts',
+    resolveId: (source) => (source === id ? resolved : null),
+    load(source) {
+      if (source !== resolved) return null
+      const json = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '[]'
+      return `export default ${JSON.stringify(JSON.parse(json))}`
+    },
+  }
+}
+
+/**
  * Makes `npm run preview` resolve prerendered pages the way a static host does.
  *
  * Vite's preview server only serves `dist/en/services/index.html` for a URL
@@ -102,7 +124,7 @@ function previewCleanUrls(): Plugin {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), devApi(), preloadFonts(), previewCleanUrls()],
+  plugins: [react(), cabinetPosts(), devApi(), preloadFonts(), previewCleanUrls()],
   server: {
     // The preview harness picks a free port and hands it over as PORT; Vite
     // reads no such variable on its own, so without this it would bind its

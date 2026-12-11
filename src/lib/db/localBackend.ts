@@ -73,6 +73,15 @@ export function createLocalBackend(): Backend {
         seedPostsOnce().filter((p) => p.id !== id),
       )
     },
+    async uploadPhoto(photo) {
+      // Nowhere to send it without a server, so the photo travels inside the post.
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result))
+        reader.onerror = () => reject(reader.error)
+        reader.readAsDataURL(photo)
+      })
+    },
 
     async listEnquiries() {
       return read<Enquiry[]>(KEY.enquiries, [])

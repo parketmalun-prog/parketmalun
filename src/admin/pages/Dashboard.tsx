@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Download } from 'lucide-react'
 import { LANG_NAME } from '@/i18n/config'
-import { db } from '@/lib/db'
+import { db, isLive } from '@/lib/db'
+import { listAllPosts } from '@/lib/publicPosts'
 import { useAsync } from '@/lib/useAsync'
 import { formatNumber, formatShortDate, percent } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -41,7 +42,7 @@ export default function Dashboard() {
         db.listVisits(from),
         db.listClicks(from),
         db.listLinks(),
-        db.listPosts(),
+        listAllPosts(),
         db.listEnquiries(),
       ])
       return { visits, clicks, links, posts, enquiries }
@@ -94,7 +95,7 @@ export default function Dashboard() {
     URL.revokeObjectURL(url)
   }
 
-  const publishedCount = data ? data.posts.filter((p) => p.status === 'published').length : 0
+  const publishedCount = data ? data.posts.filter((p) => isLive(p)).length : 0
   const activeLinks = data ? data.links.filter((l) => !l.archived).length : 0
 
   const ranges = (

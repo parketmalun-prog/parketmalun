@@ -18,6 +18,13 @@ interface ImportMetaEnv {
   readonly VITE_ADMIN_API_TOKEN?: string
 }
 
+/** Articles published from the admin panel, fetched by scripts/pull-posts.mjs at build time. */
+declare module 'virtual:cabinet-posts' {
+  import type { PostRow } from '@/lib/db/supabaseBackend'
+  const rows: PostRow[]
+  export default rows
+}
+
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }

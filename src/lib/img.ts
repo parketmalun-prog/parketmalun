@@ -10,6 +10,28 @@ export type ImgSources = {
   height?: number
 }
 
+/* ------------------------------ uploaded photos --------------------------- */
+
+/** Supabase storage bucket the admin panel uploads article photographs to. */
+export const PHOTO_BUCKET = 'blog'
+
+/** Width of the small copy stored next to every upload, for cards and phones. */
+export const PHOTO_SMALL = 640
+
+/** The size travels in the file name, so a page can reserve the space before the photo loads. */
+export const photoName = (stem: string, w: number, h: number) => `${stem}-${w}x${h}.jpg`
+
+/** Height of a photo scaled to another width. One place, so the two copies' names always match. */
+export const scaledHeight = (w: number, h: number, to: number) => Math.max(1, Math.round((h * to) / w))
+
+const UPLOADED = new RegExp(`/storage/v1/object/public/${PHOTO_BUCKET}/[^?#]*-(\\d+)x(\\d+)\\.jpg$`)
+
+/** Pixel size of a photo uploaded from the panel, undefined for anything else. */
+export function uploadedPhotoSize(src: string): { w: number; h: number } | undefined {
+  const m = UPLOADED.exec(src)
+  return m ? { w: Number(m[1]), h: Number(m[2]) } : undefined
+}
+
 /**
  * Resolve a photograph to its responsive WebP set.
  *
@@ -31,7 +53,18 @@ export type ImgSources = {
 export function imgSources(src?: string): ImgSources {
   if (!src) return { src: '', srcSet: '' }
   const meta = photoManifest[src]
-  if (!meta) return { src, srcSet: '' }
+  if (!meta) {
+    const size = uploadedPhotoSize(src)
+    if (!size) return { src, srcSet: '' }
+    const stem = src.slice(0, src.lastIndexOf(`-${size.w}x${size.h}.jpg`))
+    const small = photoName(stem, PHOTO_SMALL, scaledHeight(size.w, size.h, PHOTO_SMALL))
+    return {
+      src,
+      srcSet: size.w > PHOTO_SMALL ? `${small} ${PHOTO_SMALL}w, ${src} ${size.w}w` : '',
+      width: size.w,
+      height: size.h,
+    }
+  }
 
   const stem = src.replace(/\.jpe?g$/i, '')
   const widest = meta.widths[meta.widths.length - 1]

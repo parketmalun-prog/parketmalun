@@ -160,8 +160,34 @@ The body is Markdown: `##` for a subheading, `-` for bullets, `**bold**`,
 `[text](url)`, `![alt](image url)` for an image. The Forskoðun tab renders it
 exactly as the public page will.
 
-Two articles ship with the site as worked examples. Delete them once the client
-has posts of their own.
+The list shows every article on the site. Most ship with the code: those can be
+edited in the panel, and the newer version wins, but taking one down or deleting
+it means editing the repository.
+
+### Scheduling
+
+Under "Hvenær birtist greinin?" choose "Síðar", a day and a time. The article stays out
+of sight until then and comes out by itself; the panel shows it under
+"Tímasettar". The time is the one on your own clock, with the Icelandic time
+written underneath.
+
+Run [`supabase/scheduling.sql`](../supabase/scheduling.sql) once in the SQL
+editor, after `schema.sql`. It does three things:
+
+1. The database itself hides an article whose time has not come.
+2. It opens the `blog` storage bucket, so the cover can be uploaded from the
+   panel. The photograph is resized in the browser first.
+3. Every five minutes it checks whether an article came out or changed, and if
+   so asks Vercel for a fresh build. That build writes the article as a finished
+   page and puts it in the sitemap, which is what Google reads.
+
+The third part needs an address from Vercel: Settings, Git, Deploy Hooks, name
+"Articole", branch `main`. Paste it into the last line of the SQL file in the
+Supabase editor and run that line. Never commit it. Without it articles still
+appear on time, but only for visitors, and Google waits for the next deploy.
+
+A build that cannot reach Supabase fails on purpose: the previous version of the
+site stays live rather than one with articles missing.
 
 ## The dashboard
 

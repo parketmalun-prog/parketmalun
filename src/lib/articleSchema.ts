@@ -25,7 +25,8 @@ export function articleSchema(post: Post, lang: Lang) {
         description: tr.excerpt,
         inLanguage: HTML_LANG[lang],
         datePublished: new Date(post.publishedAt ?? post.createdAt).toISOString(),
-        dateModified: new Date(post.updatedAt).toISOString(),
+        // A scheduled article was last touched before it came out.
+        dateModified: new Date(Math.max(post.updatedAt, post.publishedAt ?? 0)).toISOString(),
         author: organisation,
         publisher: organisation,
         image: new URL(post.cover || '/og-card.jpg', SITE_URL).href,

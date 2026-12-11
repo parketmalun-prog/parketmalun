@@ -106,11 +106,12 @@ export interface Post {
   status: PostStatus
   /** the language the post was written in; the others are translated from it */
   sourceLang: Lang
-  /** cover image: an absolute URL or a data URL pasted in the editor */
+  /** cover image: a site path, an uploaded photo's URL, or a data URL */
   cover: string | null
   tags: string[]
   createdAt: number
   updatedAt: number
+  /** when the article goes live; a future time on a published post means it is scheduled */
   publishedAt: number | null
   translations: Record<Lang, PostTranslation>
 }
@@ -124,6 +125,9 @@ export interface Backend {
   listPosts(): Promise<Post[]>
   savePost(post: Post): Promise<void>
   deletePost(id: string): Promise<void>
+
+  /** Stores a photograph for an article and answers with the address to show it from. */
+  uploadPhoto(photo: Blob, name: string): Promise<string>
 
   listEnquiries(): Promise<Enquiry[]>
   saveEnquiry(enquiry: Enquiry): Promise<void>

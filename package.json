@@ -6,7 +6,7 @@
   "description": "Vefsíða fyrir Expert Parket og Mál ehf – parketlögn, parketslípun og málun á höfuðborgarsvæðinu",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-style.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/pull-posts.mjs && node scripts/check-style.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "check": "node scripts/check-style.mjs",
     "check:seo": "node scripts/check-seo.mjs"

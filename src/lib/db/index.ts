@@ -80,6 +80,16 @@ export function isTranslated(post: Post, lang: Lang): boolean {
   return Boolean(t && t.title.trim() && t.body.trim())
 }
 
+/** Published, with a time that has not come yet: on the site by itself when it does. */
+export function isScheduled(post: Post, now = Date.now()): boolean {
+  return post.status === 'published' && (post.publishedAt ?? 0) > now
+}
+
+/** On the public site right now. */
+export function isLive(post: Post, now = Date.now()): boolean {
+  return post.status === 'published' && (post.publishedAt ?? 0) <= now
+}
+
 /** Published posts that actually have content in this language, newest first. */
 export function publishedIn(posts: Post[], lang: Lang): Post[] {
   return posts

@@ -31,6 +31,16 @@ export const photoManifest: Record<string, PhotoMeta> = {
       1400
     ]
   },
+  "/photos/blog-forstofa-skor.jpg": {
+    "h": 800,
+    "w": 1200,
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
   "/photos/blog-malun-ibudar-verd-2026.jpg": {
     "h": 810,
     "w": 1440,
@@ -71,8 +81,38 @@ export const photoManifest: Record<string, PhotoMeta> = {
       1440
     ]
   },
+  "/photos/blog-stofa-vidargolf.jpg": {
+    "h": 800,
+    "w": 1200,
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
   "/photos/blog-umhirda-vetur.jpg": {
     "h": 675,
+    "w": 1200,
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "/photos/blog-vinyl-eda-parket.jpg": {
+    "h": 675,
+    "w": 1200,
+    "widths": [
+      320,
+      640,
+      960,
+      1440
+    ]
+  },
+  "/photos/blog-vinyl-lagt.jpg": {
+    "h": 800,
     "w": 1200,
     "widths": [
       320,

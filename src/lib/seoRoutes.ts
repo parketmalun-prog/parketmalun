@@ -19,6 +19,7 @@ import { publicPostSeed } from '@/lib/publicPosts'
 import { photoManifest } from '@/data/photoManifest'
 import { isTranslated } from '@/lib/db'
 import { plainText } from '@/lib/markdown'
+import { uploadedPhotoSize } from '@/lib/img'
 
 /**
  * Everything the prerender step needs to write a complete <head> for a page.
@@ -222,6 +223,11 @@ const ICELANDIC_REVISED: Partial<Record<RouteKey, string>> = {
   blog: '2026-12-10',
 }
 
+const day = (ts: number) => new Date(ts).toISOString().slice(0, 10)
+
+/** The article list changes whenever an article comes out, whoever published it. */
+const newestArticle = day(Math.max(0, ...publicPostSeed.map((post) => post.publishedAt ?? 0)))
+
 /** Every page the build writes to disk. */
 export const PRERENDER_ROUTES: PrerenderRoute[] = [
   ...FIXED_KEYS.flatMap((key) =>
@@ -235,7 +241,11 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
         title: seo.title,
         description: seo.description,
         lastModified:
-          (lang === 'is' ? ICELANDIC_REVISED[key] : undefined) ??
+          (lang === 'is'
+            ? key === 'blog' && newestArticle > (ICELANDIC_REVISED.blog ?? '')
+              ? newestArticle
+              : ICELANDIC_REVISED[key]
+            : undefined) ??
           (key === 'installation' ? installationUpdated : undefined),
         ...(key === 'stairs' ? { image: stairs.hero.src, imageAlt: stairs.hero.alt } : {}),
         alternates: Object.fromEntries(LANGS.filter((l) => hasPage(key, l)).map((l) => [l, pathFor(key, l)])),
@@ -259,7 +269,7 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
           description: tr.seoDescription || tr.excerpt || plainText(tr.body),
           image: post.cover ?? undefined,
           imageAlt: tr.coverAlt,
-          lastModified: new Date(post.updatedAt).toISOString().slice(0, 10),
+          lastModified: day(Math.max(post.updatedAt, post.publishedAt ?? 0)),
           alternates: Object.fromEntries(
             LANGS.filter((l) => isTranslated(post, l)).map((l) => [
               l,
@@ -277,7 +287,9 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
 export function headTags(route: PrerenderRoute): string {
   const canonical = abs(route.path)
   const image = route.image ? new URL(route.image, SITE_URL).href : SHARE_CARD
-  const dimensions = route.image ? photoManifest[route.image] : { w: 1200, h: 630 }
+  const dimensions = route.image
+    ? photoManifest[route.image] ?? uploadedPhotoSize(route.image)
+    : { w: 1200, h: 630 }
   const esc = (value: string) =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
